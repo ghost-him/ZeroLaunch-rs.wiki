@@ -5,9 +5,9 @@ ZeroLaunch 为想自己写插件的用户提供了公开的 Rust 开发套件与
 ## 使用
 
 - 复制示例工程（模板已拆为独立仓库 `ZeroLaunch-plugin-template`，不再随主仓库分发），按需修改：`manifest.toml` 的 `[plugin]` 段写插件身份与形态、触发词、优先级、可选热键（**这是插件元数据的唯一声明处**），`[runtime]` 写启动方式；`src/main.rs` 是启动骨架，`src/plugin.rs` 实现组件行为（结构体只需持有 `ComponentCore` 与自身状态，不必读清单、不必声明元数据）；需要多语言就在 `i18n/` 放语言包；想要自定义界面就在 `ui/` 放网页资源。
-- 写完后运行 `python package.py`，自动编译并把 `manifest.toml`、可执行文件、`ui/`、`i18n/` 等打成一个 `.zip`（输出到 `dist/`，文件名形如 `插件id-版本.zip`）。加 `--no-build` 可跳过重新编译直接打包。
+- 写完后运行 `python package.py`，自动编译并把 `manifest.toml`、可执行文件（放入 `bin/`）、`ui/`、`i18n/` 等打成一个 `.zip`（输出到 `dist/`，文件名形如 `zerolaunch-plugin-<插件短id>-v<版本号>.zip`）。加 `--no-build` 可跳过重新编译直接打包。
 - 把这个 zip 交给用户，用户在「设置 → 插件管理」点「从本地文件安装」选择即可；也可以手动解压到数据目录的 `plugins/<插件id>/` 文件夹。
-- 安装包里的 `manifest.toml` 必须位于 zip 根目录，包含 `[plugin]`、`[runtime]`、`[components]` 三段：
+- 安装包里的 `manifest.toml` 必须位于 zip 根目录；只有 `[plugin]` 段是必需的，`[runtime]`、`[components]` 缺省时按空段处理（实际插件通常两段都会写）：
   - `[plugin]` —— 插件元数据，必填 `id`（反向域名）、`name`、`version`、`description`、`author`、`mode`（`inline`/`panel`）、`triggerKeywords`、`supportedOs`、`priority`，可选 `hotkey`、`triggerDescription`、`homepage`、`license`；缺任一必填项即解析失败、插件加载失败。
   - `[runtime]` —— 可执行文件路径、启动超时、自动重启与重启上限。
   - `[components]` —— 对外提供哪些能力（`provides`）。
