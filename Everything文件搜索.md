@@ -47,5 +47,3 @@ Everything 文件搜索让你像用 Everything 一样**全盘按名字秒搜文�
 - 随包实例索引确实为空（裸机首次）时，面板会提示并可点「**以管理员重建索引**」（第一次点变为确认文案，再点弹 UAC）提权建库；用户自装版的零结果不会出这个提示。
 - 右键菜单里的「用记事本打开 / 打开文件位置 / 复制路径」由插件进程自己完成（Windows 调用）；宿主协议未向插件暴露剪贴板与任意程序启动能力，非 Windows 下这三项直接返回「仅 Windows 支持」。
 - 「复制文件路径」复制的是结果里的**原样路径**（`\` 分隔），不做分隔符转换。
-
-> 代码依据：`ZeroLaunch-plugin-everything/manifest.toml:1-18`（插件 id、触发词 ev/every、mode=panel、hotkey Ctrl+E）；`src/plugin.rs`：本体探测 `locate_everything_exe` 254-296、IPC 就绪与自动拉起 `ensure_backend_ready` 507-564、随包本体生命周期 `BundledBodyguard` 469-506、提权建库 `launch_everything_elevated` 347-390、查询与串行化 `search_everything` 653-766、空库探针 `index_is_empty` 637-652、六项配置 schema 933-1097、查询响应与动作 1149-1236、按键契约 1239-1260、动作分发 1261-1311、路径动作 `run_path_action` 895-925（记事本 817 / 资源管理器定位 844 / 剪贴板 871）；面板侧 `ui/panel.mjs`（右键菜单 475、提权建库按钮 262-285、双击打开 337）；打包命名 `package.py:277`（`zerolaunch-plugin-<短id>-v<版本>.zip`）。

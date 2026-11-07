@@ -40,5 +40,3 @@ zl                  # 不带任何命令＝问一句"在不在"，在线会回�
 - 主程序对 `zl plugins logs` 最多只回传最近 50 行，`--tail` 大于 50 时也拿不到更多；日志文件本身保留得更多。
 - zl 查的是它启动那一刻主程序的状态；主程序重启后连接信息会自动更新，直接重跑即可。
 - 接口只监听 `127.0.0.1`（端口随机），token 写在数据目录的 `cli-token.json`。设置 → 通用 →「本机 CLI 服务」可整体关掉，立刻生效、无需重启（token 文件保留）。
-
-> 代码依据：`zerolaunch-cli/src/main.rs:21-60`（子命令定义）、`:98-132`（命令分发的接口映射）、`:133-165`（人可读输出与 `--tail` 截取）；`zerolaunch-cli/src/client.rs:6-24`（连接失败提示与判定）、`:44-70`（读取 cli-token.json 连接信息、仅本机 no_proxy）；`zerolaunch-cli/src/output.rs`（格式对齐与转义）；`src-tauri/src/cli_server/server.rs:30`（Bearer 鉴权）、`:51`（启停开关）、`:71`（127.0.0.1:0 监听、token 落盘与路由注册）；`src-tauri/src/bootstrap.rs:281`（启动阶段按设置启停）、`:336`（读取开关）；`src-tauri/src/cli_server/routes/`（query / plugins / config / session 各端点）；`src-tauri/src/commands/plugin.rs:217`（日志回传上限 50 行）；`src-tauri/src/plugin_framework/session_dispatcher.rs:1248`（CLI 只读查询入口）；`src-tauri/src/core/cli_token.rs:54-64`（连接信息落盘）

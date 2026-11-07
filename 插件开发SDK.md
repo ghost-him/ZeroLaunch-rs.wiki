@@ -36,5 +36,3 @@ ZeroLaunch 为想自己写插件的用户提供了公开的 Rust 开发套件与
 ## 已知限制
 
 - 插件自身的界面基于网页技术编写；宿主未内置其他语言的开发套件，目前公开 SDK 为 Rust 版。
-
-> 代码依据：crates/plugin-api/src/plugin/plugin_trait.rs(Plugin 契约：init / query / match_query / execute_action，无元数据方法)；crates/plugin-api/src/config/component_core.rs(ComponentCore，组件级身份信息)；crates/plugin-protocol/src/manifest.rs:26-69([plugin] 必填/可选字段，含 triggerDescription)；crates/plugin-protocol/src/lib.rs:23(PROTOCOL_VERSION = "2.0")；crates/plugin-protocol/src/messages.rs:17-35(InitializeParams/InitializeResult 只含 protocolVersion)；crates/plugin-host/src/process.rs:229-235(只比较 major 的握手闸门)；crates/plugin-protocol/src/methods.rs(plugin/match_query 方法名与旧 SDK 未实现时的关键词兜底)；crates/plugin-api/src/plugin/types.rs:685-709(PluginMetadata 由宿主构造)；crates/plugin-sdk-rust/src/runtime.rs:485(插件上报自身协议版本)；ZeroLaunch-plugin-template 仓库(示例工程 manifest.toml / src/plugin.rs / package.py)
